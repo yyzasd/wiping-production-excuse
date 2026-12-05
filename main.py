@@ -24,7 +24,6 @@ def main():
     if any(ord(ch) < 0x20 for ch in text):
         raise SystemExit("entry must be a single line with no control characters")
     os.makedirs("/output", exist_ok=True)
-    os.chmod("/output", 0o755)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     os.chmod("/output/entry.txt", 0o644)
